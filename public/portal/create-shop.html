@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Shop Link — Hamro Dukan</title>
+  <meta name="theme-color" content="#0F5C4C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hamro Dukan">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="assets/app_icon.png" alt="Hamro Pasal"><span>Hamro Pasal</span></a>
+      <div class="nav-actions">
+        <a href="store.html" class="btn btn-sm btn-outline">Open Demo Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:26px;">
+    <h1 style="font-size:28px;font-weight:800;">Create Your Shareable Shop Link</h1>
+    <p style="color:var(--muted);margin-top:4px;">Enter your shop details, pick items &amp; selling prices, then share your WhatsApp store link with customers.</p>
+
+    <form id="builder-form" class="builder-card">
+      <h2 style="font-size:18px;margin-bottom:14px;">1. Shop Details</h2>
+      <div class="form-grid">
+        <div class="field"><label>Shop Name *</label><input id="b-name" required value="My Kirana Pasal"></div>
+        <div class="field"><label>WhatsApp Phone Number *</label><input id="b-phone" type="tel" required placeholder="9779800000001"></div>
+        <div class="field"><label>Shop Address *</label><input id="b-address" required value="Kathmandu, Nepal"></div>
+        <div class="field">
+          <label>Currency Symbol</label>
+          <select id="b-currency"><option value="₹">₹ (INR/NPR)</option><option value="Rs. ">Rs. (NPR)</option></select>
+        </div>
+      </div>
+
+      <h2 style="font-size:18px;margin-top:20px;">2. Select Products &amp; Set Selling Prices</h2>
+      <div class="pick-grid" id="pick-grid"></div>
+
+      <div style="margin-top:22px;">
+        <button type="submit" class="btn btn-saffron" style="width:100%;padding:14px;font-size:15px;">Generate My Shareable Store Link</button>
+      </div>
+
+      <div id="result-box" class="link-box hidden">
+        <strong style="display:block;color:var(--teal);margin-bottom:6px;">Your store link is ready!</strong>
+        <code id="generated-url" style="font-size:13px;"></code>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" id="copy-url-btn" class="btn btn-sm btn-outline">Copy Link</button>
+          <a id="open-my-store" class="btn btn-sm" target="_blank">Preview Store ↗</a>
+          <a id="share-wa-btn" class="btn btn-sm btn-wa" target="_blank">Share on WhatsApp</a>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>Hamro Pasal</strong> · Shop Builder Demo</div>
+      <div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/builder.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

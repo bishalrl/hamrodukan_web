@@ -1,0 +1,38 @@
+/* PWA Install Banner & iOS Add-to-Home-Screen Sheet */
+.pwa-banner {
+  position: fixed; left: 14px; right: 14px; bottom: 16px; z-index: 60;
+  max-width: 480px; margin: 0 auto;
+  background: #0f5c4c; color: #fff; border-radius: 16px;
+  padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 16px 40px rgba(9, 61, 50, 0.35);
+}
+body.store-page .pwa-banner { bottom: 82px; }
+.pwa-banner img { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; }
+.pwa-banner-text { flex: 1; min-width: 0; }
+.pwa-banner-text strong { display: block; font-size: 14px; line-height: 1.2; }
+.pwa-banner-text span { display: block; font-size: 12px; opacity: 0.85; }
+.pwa-close {
+  border: none; background: transparent; color: rgba(255, 255, 255, 0.8);
+  font-size: 20px; cursor: pointer; padding: 2px 6px; line-height: 1;
+}
+
+.ios-modal {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(10, 20, 18, 0.56);
+  display: flex; align-items: flex-end; justify-content: center; padding: 14px;
+}
+.ios-sheet {
+  width: 100%; max-width: 420px; background: #fff; color: #17211f;
+  border-radius: 22px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+.ios-sheet h3 { font-size: 18px; margin-bottom: 6px; color: #0f5c4c; }
+.ios-sheet p { font-size: 13.5px; color: #5d6a65; margin-bottom: 14px; }
+.ios-steps { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; }
+.ios-steps li {
+  background: #faf8f3; border: 1px solid #e5dfd2; border-radius: 12px;
+  padding: 10px 12px; font-size: 13.5px; display: flex; align-items: center; gap: 10px;
+}
+.ios-steps b {
+  width: 26px; height: 26px; border-radius: 8px; background: #e6f2ef; color: #0f5c4c;
+  display: grid; place-items: center; font-size: 12px; flex-shrink: 0;
+}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Portal — Hamro Pasal (Hamro Dukan)</title>
+  <meta name="description" content="Manage your kirana shop from the web: Continue with Google, create your pasal, manage inventory & loose items, generate bills, track profit, udhaar & WhatsApp orders.">
+  <meta name="theme-color" content="#0F5C4C">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/owner.css">
+  <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body class="owner-body">
+
+  <!-- ==================== 1. AUTH VIEW ==================== -->
+  <section id="view-auth" class="auth-shell hidden">
+    <div class="auth-hero">
+      <a href="index.html" class="auth-hero-brand">
+        <img src="assets/app_icon.png" alt="Hamro Pasal">
+        <span>Hamro Pasal · Owner Web</span>
+      </a>
+      <div>
+        <h1>Run your entire Kirana shop right from the browser.</h1>
+        <p>Sign in with Google, create your own Pasal in 60 seconds, manage packaged &amp; loose inventory, generate bills, track real profit &amp; Udhaar, and publish your live WhatsApp storefront.</p>
+        <ul class="auth-checklist">
+          <li><strong>✓ Continue with Google</strong> — Instant owner registration &amp; private Pasal workspace</li>
+          <li><strong>✓ Inventory &amp; 40+ Loose Items</strong> — Add products, set online listings &amp; generate barcode labels</li>
+          <li><strong>✓ Fast Counter Billing</strong> — Search or type barcode, apply discount/VAT, print 58/80mm bills</li>
+          <li><strong>✓ Real Profit, Stock &amp; Udhaar</strong> — Know sales, net profit, low stock &amp; send WhatsApp reminders</li>
+          <li><strong>✓ Live Online Storefront</strong> — Customers order on WhatsApp; fulfill into real sales in 1 click</li>
+        </ul>
+      </div>
+      <div style="font-size:13px;opacity:0.8;">
+        Offline-first in your browser · Connects seamlessly to Laravel <code>/api/v1</code> when deployed.
+      </div>
+    </div>
+
+    <div class="auth-pane">
+      <div class="auth-card">
+        <h2>Owner Sign In / Register</h2>
+        <p class="muted" style="margin-bottom:18px;">Create your own Pasal with your own products, bills, and store link.</p>
+
+        <!-- Real Google GIS container (auto-rendered if GOOGLE_CLIENT_ID is configured) -->
+        <div id="google-gis-mount" style="margin-bottom:10px;"></div>
+
+        <!-- Primary Continue with Google button (works with GIS or Local/Demo Google Picker) -->
+        <button type="button" id="btn-google-continue" class="google-btn">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div id="google-mode-hint" style="font-size:12px;color:var(--muted);text-align:center;margin-top:7px;"></div>
+
+        <div class="auth-divider">or continue with email</div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="register">Create Account</button>
+          <button type="button" class="auth-tab" data-auth-tab="login">Sign In</button>
+        </div>
+
+        <form id="form-auth-register">
+          <div class="field"><label>Owner Full Name *</label><input id="reg-name" required placeholder="e.g. Bishal Aryal"></div>
+          <div class="field"><label>Email Address *</label><input id="reg-email" type="email" required placeholder="you@gmail.com"></div>
+          <div class="field"><label>Phone / WhatsApp</label><input id="reg-phone" type="tel" placeholder="98XXXXXXXX"></div>
+          <div class="field"><label>Password (min 6 chars) *</label><input id="reg-pass" type="password" minlength="6" required placeholder="••••••"></div>
+          <button type="submit" class="btn" style="width:100%;">Create Account &amp; Setup Pasal →</button>
+        </form>
+
+        <form id="form-auth-login" class="hidden">
+          <div class="field"><label>Email or Phone *</label><input id="login-email" required placeholder="you@gmail.com"></div>
+          <div class="field"><label>Password *</label><input id="login-pass" type="password" required placeholder="••••••"></div>
+          <button type="submit" class="btn" style="width:100%;">Sign In to My Pasal →</button>
+        </form>
+
+        <p style="margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center;">
+          <a href="index.html" style="color:var(--teal);font-weight:700;">← Back to Home</a> ·
+          <a href="store.html" style="color:var(--teal);font-weight:700;">View Demo Store</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. CREATE PASAL WIZARD ==================== -->
+  <section id="view-wizard" class="container hidden" style="padding-bottom:48px;">
+    <div class="wizard-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+        <div>
+          <span class="tag teal" id="wizard-user-badge">Signed in</span>
+          <h2 style="font-size:24px;margin-top:6px;">Create Your Own Pasal</h2>
+          <p style="color:var(--muted);font-size:14px;">Set up your shop identity, optional PAN/VAT billing details, and optional starter loose items.</p>
+        </div>
+        <button type="button" id="btn-wizard-signout" class="btn btn-sm btn-outline">Sign Out</button>
+      </div>
+
+      <form id="form-create-pasal">
+        <div class="form-grid">
+          <div class="field"><label>Pasal / Shop Name *</label><input id="wiz-shop-name" required placeholder="e.g. Aryal Kirana &amp; General Store"></div>
+          <div class="field"><label>Owner Name *</label><input id="wiz-owner-name" required placeholder="e.g. Bishal Aryal"></div>
+          <div class="field"><label>WhatsApp / Phone Number *</label><input id="wiz-phone" type="tel" required placeholder="9800000000"></div>
+          <div class="field"><label>Shop Address *</label><input id="wiz-address" required placeholder="e.g. New Baneshwor, Kathmandu"></div>
+          <div class="field">
+            <label>Language</label>
+            <select id="wiz-lang">
+              <option value="en">English</option>
+              <option value="ne">नेपाली (Nepali)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Currency Symbol</label>
+            <select id="wiz-currency">
+              <option value="₹">₹ (Rupee)</option>
+              <option value="Rs.">Rs. (NPR)</option>
+              <option value="NPR ">NPR</option>
+            </select>
+          </div>
+        </div>
+
+        <details style="margin:6px 0 16px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--bg);">
+          <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--teal);">Optional: Bill Prefix, PAN &amp; VAT Settings</summary>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field"><label>Bill Prefix</label><input id="wiz-prefix" value="INV" placeholder="INV"></div>
+            <div class="field"><label>VAT % (0 if none)</label><input id="wiz-vat-pct" type="number" step="0.1" min="0" max="100" value="0"></div>
+            <div class="field"><label>PAN Number</label><input id="wiz-pan" placeholder="Optional PAN"></div>
+            <div class="field"><label>VAT Number</label><input id="wiz-vat" placeholder="Optional VAT"></div>
+          </div>
+        </details>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <label style="font-size:13.5px;font-weight:800;">Starter Loose Items (optional — pre-populates your inventory)</label>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="btn-wiz-select-popular" class="btn btn-sm btn-outline">Popular 10</button>
+              <button type="button" id="btn-wiz-clear-starter" class="btn btn-sm btn-outline">Start Empty</button>
+            </div>
+          </div>
+          <div id="wiz-starter-grid" class="starter-grid"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" id="btn-wiz-cancel" class="btn btn-outline hidden">Cancel</button>
+          <button type="submit" class="btn btn-saffron">Launch My Pasal Dashboard →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAIN OWNER WORKSPACE ==================== -->
+  <div id="view-app" class="app-shell hidden">
+    <aside class="sidebar" id="owner-sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/app_icon.png" alt="Hamro Pasal">
+        <div>
+          <strong>Hamro Pasal</strong>
+          <span>Owner Web Portal</span>
+        </div>
+      </div>
+
+      <div class="shop-selector-box">
+        <select id="shop-switcher" aria-label="Switch Shop"></select>
+        <button type="button" id="btn-add-another-shop" class="btn btn-sm btn-outline" style="width:100%;margin-top:8px;">+ Create Another Pasal</button>
+      </div>
+
+      <nav class="side-nav" id="side-nav">
+        <button type="button" class="nav-item active" data-route="dashboard"><span class="nav-left">📊 Dashboard</span></button>
+        <button type="button" class="nav-item" data-route="pos"><span class="nav-left">🧾 New Sale / Billing</span></button>
+        <button type="button" class="nav-item" data-route="products"><span class="nav-left">📦 Products &amp; Listings</span><span class="nav-badge" id="badge-products">0</span></button>
+        <button type="button" class="nav-item" data-route="bills"><span class="nav-left">🗂️ Bills History</span></button>
+        <button type="button" class="nav-item" data-route="stock"><span class="nav-left">🏭 Stock &amp; Purchases</span><span class="nav-badge" id="badge-lowstock">0</span></button>
+        <button type="button" class="nav-item" data-route="udhaar"><span class="nav-left">📒 Udhaar / Khata</span></button>
+        <button type="button" class="nav-item" data-route="expenses"><span class="nav-left">💸 Expenses &amp; Cash Book</span></button>
+        <button type="button" class="nav-item" data-route="store"><span class="nav-left">🛍️ Online Store &amp; Orders</span><span class="nav-badge" id="badge-orders">0</span></button>
+        <button type="button" class="nav-item" data-route="reports"><span class="nav-left">📈 Reports &amp; EOD</span></button>
+        <button type="button" class="nav-item" data-route="settings"><span class="nav-left">⚙️ Settings &amp; Sync</span></button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">HP</div>
+        <div style="min-width:0;flex:1;">
+          <strong id="sidebar-user-name" style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Owner</strong>
+          <span id="sidebar-user-email" style="display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+        </div>
+        <button type="button" id="btn-signout" class="btn btn-sm btn-outline" title="Sign Out">↪</button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-mobile-menu" class="btn btn-sm btn-outline mobile-menu-btn">☰</button>
+          <div class="topbar-title" id="topbar-title">Dashboard</div>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="topbar-status-pill">Offline-First Local</span>
+          <a id="topbar-store-link" href="store.html" target="_blank" class="btn btn-sm btn-outline">Open Store ↗</a>
+          <button type="button" id="btn-quick-sale" class="btn btn-sm btn-saffron">+ New Bill</button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace-root"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="owner-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="owner-modal-box">
+      <div class="modal-head">
+        <h3 id="owner-modal-title">Modal</h3>
+        <button type="button" id="owner-modal-close" class="btn btn-sm btn-outline">×</button>
+      </div>
+      <div id="owner-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/owner-config.js"></script>
+  <script src="js/owner-store.js"></script>
+  <script src="js/owner-views.js"></script>
+  <script src="js/owner-app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

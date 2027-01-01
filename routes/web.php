@@ -27,6 +27,11 @@ Route::get('/', function () {
 // Public online store page (WhatsApp pickup/delivery order flow)
 Route::get('/store/{slug}', PublicStoreController::class)->name('store.show');
 
+// Owner Web Portal & Installable PWA (served from public/portal on same origin — zero CORS)
+Route::redirect('/owner', '/portal/owner.html')->name('owner.portal');
+Route::redirect('/app', '/portal/owner.html')->name('app.portal');
+Route::redirect('/portal', '/portal/index.html')->name('portal.home');
+
 // Admin Panel Auth
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');

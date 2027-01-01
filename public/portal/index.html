@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamro Dukan — Turn Your Kirana Shop Into a Shareable Online Store</title>
+  <meta name="description" content="Manage inventory, loose items, sales, profit & udhaar — and share one WhatsApp store link so customers can order and pick up at your shop.">
+  <meta name="theme-color" content="#0F5C4C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hamro Dukan">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="assets/app_icon.png" alt="Hamro Pasal"><span>Hamro Pasal</span></a>
+      <nav class="nav-links">
+        <a href="#how">How it Works</a>
+        <a href="#features">Features</a>
+        <a href="#catalog">Loose Catalog</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-sm btn-outline" data-pwa-install>Install App</button>
+        <a href="store.html" class="btn btn-sm btn-outline">Demo Store</a>
+        <a href="owner.html" class="btn btn-sm btn-saffron">Owner Portal / Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Built for Kirana &amp; Grocery Shops</span>
+        <h1>Your entire shop, one WhatsApp link away.</h1>
+        <p>Upload inventory and loose items with ready-made photos, generate bills, track real profit &amp; Udhaar right from the web or mobile, and share your unique store link on WhatsApp.</p>
+        <div class="hero-cta">
+          <a href="owner.html" class="btn btn-saffron">Continue with Google · Open My Pasal</a>
+          <a href="store.html" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">Explore Live Demo Store</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>40+</strong><span>Loose items with images</span></div>
+          <div><strong>3</strong><span>Languages (EN / HI / NE)</span></div>
+          <div><strong>0%</strong><span>Payment gateway hassle</span></div>
+        </div>
+      </div>
+
+      <div class="phone-mock" aria-label="Sample storefront preview">
+        <div class="mock-top">
+          <strong>Hamro Demo Pasal</strong>
+          <span>Open · Pickup &amp; WhatsApp Order</span>
+        </div>
+        <div class="mock-items">
+          <div class="mock-item"><img src="assets/loose_items/egg-white.png" alt="White Egg"><div>White Egg</div><span>₹18 / pcs</span></div>
+          <div class="mock-item"><img src="assets/loose_items/toor-dal.png" alt="Toor Dal"><div>Toor Dal</div><span>₹190 / kg</span></div>
+          <div class="mock-item"><img src="assets/loose_items/basmati-rice.png" alt="Basmati Rice"><div>Basmati Rice</div><span>₹165 / kg</span></div>
+          <div class="mock-item"><img src="assets/loose_items/mustard-oil.png" alt="Mustard Oil"><div>Mustard Oil</div><span>₹240 / litre</span></div>
+        </div>
+        <div class="mock-wa">Send Order on WhatsApp →</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="how">
+      <div class="section-head">
+        <h2>How Hamro Pasal Works</h2>
+        <p>No website developer needed. Go from stock notebook to live online store in minutes.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><h3>Add Stock &amp; Loose Items</h3><p>Scan barcodes for packaged goods or pick egg, dal, rice, flour, and spices from the ready-made visual catalog.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Share Your Store Link</h3><p>Tap Share once to send your custom shop link to customers on WhatsApp groups, status, or direct chat.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Pack &amp; Pickup at Shop</h3><p>Customers browse prices, add to cart, and send their order on WhatsApp. Pack it and hand over at pickup.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2>Everything a Shopkeeper Needs Daily</h2>
+        <p>Simple, offline-first mobile management paired with a clean web storefront.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card"><h3>🛍️ Instant Online Store</h3><p>Auto-generated storefront showing live selling prices, photos, categories, and availability — never exposing buy cost.</p></div>
+        <div class="feat-card"><h3>🌾 Loose Items Ready</h3><p>Supports decimal weights (0.5 kg dal, 1.5 kg rice, 12 pcs egg) with built-in multilingual names and PNG images.</p></div>
+        <div class="feat-card"><h3>💰 Real Profit Tracking</h3><p>Tracks buying price vs. selling price per sale so you always see what you actually earned today.</p></div>
+        <div class="feat-card"><h3>📒 Udhaar &amp; Reminders</h3><p>Digital customer credit ledger with one-tap WhatsApp payment reminders in English, Hindi, or Nepali.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <h2>Pre-Built Loose Item Catalog</h2>
+        <p>Ready-to-use images and names for daily kirana staples.</p>
+      </div>
+      <div class="catalog-preview" id="featured-grid"></div>
+    </section>
+
+    <section class="cta-band">
+      <h2>Manage your Pasal &amp; launch your online store today</h2>
+      <p>Sign in with Google to add products, generate bills, track Udhaar, and publish your live WhatsApp storefront.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="owner.html" class="btn btn-saffron">Open Owner Web Portal →</a>
+        <a href="create-shop.html" class="btn btn-outline">Quick Demo Link Builder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>Hamro Pasal</strong> · Offline-first Kirana Manager &amp; WhatsApp Storefront</div>
+      <div class="footer-links">
+        <a href="owner.html">Owner Portal</a>
+        <a href="store.html">Demo Store</a>
+        <a href="create-shop.html">Create Shop</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:support@hamropasal.app">support@hamropasal.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/pwa.js"></script>
+  <script>
+    const el = document.getElementById('featured-grid');
+    const featured = (window.HAMROPASAL_ITEMS || []).filter((i) => i.featured).slice(0, 12);
+    el.innerHTML = featured.map((i) => `
+      <a href="store.html" class="cat-card">
+        <img src="${i.image}" alt="${i.name}" loading="lazy">
+        <strong>${i.name}</strong>
+        <span>₹${i.price} / ${i.unit}</span>
+      </a>`).join('');
+  </script>
+</body>
+</html>

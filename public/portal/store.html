@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Store — Hamro Dukan</title>
+  <meta name="theme-color" content="#0F5C4C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hamro Dukan">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body class="store-page">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="assets/app_icon.png" alt="Hamro Pasal"><span>Hamro Pasal</span></a>
+      <div class="nav-actions">
+        <a href="owner.html" class="btn btn-sm btn-saffron">Owner Portal</a>
+        <a href="create-shop.html" class="btn btn-sm btn-outline">Quick Builder</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="store-hero">
+    <div class="container store-hero-row">
+      <div class="shop-avatar" id="shop-avatar">HP</div>
+      <div>
+        <h1 id="shop-name">Hamro Demo Pasal</h1>
+        <div class="store-meta">
+          <span id="shop-address">📍 Baneshwor, Kathmandu</span>
+          <span id="shop-phone">📞 9800000001</span>
+        </div>
+        <div class="badge-row">
+          <span class="pill pill-open">● Open for Orders</span>
+          <span class="pill">⚡ Order on WhatsApp &amp; Pickup at Shop</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="container">
+      <input type="search" id="store-search" class="search-input" placeholder="Search egg, dal, rice, anda, chamal, oil…">
+      <div class="chips" id="category-chips"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+      <h2 style="font-size:18px;">Products</h2>
+      <span id="visible-count" style="font-size:13px;color:var(--muted);"></span>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-bar-inner">
+      <div>
+        <strong id="cart-count" style="display:block;font-size:14px;">Cart is empty</strong>
+        <span id="cart-total" class="cart-total">₹0.00</span>
+      </div>
+      <button type="button" id="open-checkout" class="btn btn-saffron" disabled>Review &amp; Order →</button>
+    </div>
+  </div>
+
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-size:19px;">Confirm Order for WhatsApp</h3>
+        <button type="button" id="close-checkout" class="btn btn-sm btn-outline">×</button>
+      </div>
+      <div class="cart-list">
+        <div id="modal-lines"></div>
+        <div class="cart-line" style="font-size:15px;">
+          <strong>Total Payable at Shop</strong>
+          <strong id="modal-total" style="color:var(--teal);">₹0.00</strong>
+        </div>
+      </div>
+      <div class="mode-toggle">
+        <button type="button" class="mode-btn active" data-mode="pickup">🏪 Self-Pickup</button>
+        <button type="button" class="mode-btn" data-mode="delivery">🛵 Delivery</button>
+      </div>
+      <form id="order-form">
+        <div class="field"><label>Your Name *</label><input id="c-name" required placeholder="e.g. Sita Thapa"></div>
+        <div class="field"><label>Phone / WhatsApp *</label><input id="c-phone" type="tel" required placeholder="9800000000"></div>
+        <div class="field hidden" id="addr-group"><label>Delivery Address</label><input id="c-addr" placeholder="Area, street, landmark"></div>
+        <div class="field"><label>Pickup Time / Note</label><input id="c-note" placeholder="e.g. Coming at 5:30 PM"></div>
+        <button type="submit" class="btn btn-wa" style="width:100%;">Send Order on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/owner-config.js"></script>
+  <script src="js/owner-store.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

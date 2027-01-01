@@ -1,0 +1,49 @@
+{
+  "name": "Hamro Dukan — Shop & Storefront",
+  "short_name": "Hamro Dukan",
+  "description": "Manage kirana inventory & loose items, share your WhatsApp store link, and receive shop pickup orders on Android and iOS.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0F5C4C",
+  "categories": ["business", "shopping", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Owner Portal",
+      "short_name": "My Pasal",
+      "description": "Manage products, billing, profit, udhaar & online orders",
+      "url": "./owner.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Demo Store",
+      "short_name": "Store",
+      "description": "Browse loose items & place a WhatsApp pickup order",
+      "url": "./store.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Create Shop Link",
+      "short_name": "Create Shop",
+      "description": "Build your shareable WhatsApp store link",
+      "url": "./create-shop.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -38,11 +38,13 @@
         <h1>Hamro Pasal Backend</h1>
         <p>Loose-item image &amp; multilingual name catalog ({{ $looseItemsCount }} items across {{ $categoriesCount }} categories), database manager, online storefront &amp; offline-first sync API.</p>
         <div class="actions">
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Open Admin Panel</a>
-            <a href="{{ url('/api/v1/catalog/bundle') }}" class="btn btn-ghost">Catalog JSON Bundle</a>
+            <a href="{{ url('/portal/owner.html') }}" class="btn btn-primary">Owner Web Portal (Continue with Google)</a>
+            <a href="{{ url('/portal/index.html') }}" class="btn btn-ghost">Install PWA App</a>
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost">Admin Panel</a>
             @if ($demoShop)
                 <a href="{{ route('store.show', $demoShop->slug) }}" class="btn btn-ghost">Demo Online Store</a>
             @endif
+            <a href="{{ url('/api/v1/catalog/bundle') }}" class="btn btn-ghost">Catalog JSON</a>
         </div>
     </section>
 
