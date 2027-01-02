@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('portal/assets/icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('portal/assets/icons/apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ asset('portal/manifest.json') }}">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
     <link rel="stylesheet" href="{{ asset('app/app.css') }}">
 </head>
 <body>
@@ -49,5 +49,6 @@
     <script src="{{ asset('app/api.js') }}"></script>
     <script src="{{ asset('app/views.js') }}"></script>
     <script src="{{ asset('app/app.js') }}"></script>
+    <script src="{{ asset('app/pwa-install.js') }}" defer></script>
 </body>
 </html>

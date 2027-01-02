@@ -6,7 +6,7 @@
     <title>Hamro Dukan — Smart Kirana Shop Manager &amp; WhatsApp Storefront</title>
     <meta name="description" content="Manage inventory, loose items, fast billing, real daily profit, and customer udhaar — and turn your shop into a live WhatsApp online storefront.">
     <meta name="theme-color" content="#0F5C4C">
-    <link rel="manifest" href="{{ asset('portal/manifest.json') }}">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
     <link rel="icon" href="{{ asset('portal/assets/icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('portal/assets/icons/apple-touch-icon.png') }}">
     <style>
@@ -319,12 +319,13 @@
         </div>
     </header>
     <div class="mobile-subnav" aria-label="Quick links">
+        <a href="#" data-pwa-install style="background:var(--saffron);color:#fff;">⬇ Install App</a>
         <a href="#why">Why HamroDukan</a>
         <a href="#how">How It Works</a>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         @if ($demoShop)
-            <a href="{{ route('store.show', $demoShop->slug) }}">Live Demo Store →</a>
+            <a href="{{ route('store.show', $demoShop->slug) }}">Demo Store →</a>
         @endif
     </div>
 
@@ -338,6 +339,7 @@
                 </p>
                 <div class="hero-cta">
                     <a href="{{ route('register') }}" class="btn btn-saffron">Launch Your Pasal Free →</a>
+                    <button type="button" class="btn btn-ghost-light" data-pwa-install>⬇ Install Mobile App</button>
                     @if ($demoShop)
                         <a href="{{ route('store.show', $demoShop->slug) }}" class="btn btn-ghost-light">Explore Live Demo Store</a>
                     @endif
@@ -583,5 +585,6 @@
             </div>
         </div>
     </footer>
+    <script src="{{ asset('app/pwa-install.js') }}" defer></script>
 </body>
 </html>

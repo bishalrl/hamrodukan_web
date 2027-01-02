@@ -1269,6 +1269,9 @@
             <a href="${esc(shop.store_url)}" target="_blank" class="nav-link" style="border:1px solid var(--border);padding:12px 14px;">
               <span class="nav-link-left">${I.store}<span>Open Live Website</span></span>${I.external}
             </a>
+            <button type="button" class="nav-link" data-pwa-install style="border:1px solid var(--border);padding:12px 14px;background:var(--brand-soft);color:var(--brand);">
+              <span class="nav-link-left">${I.plus}<span>Install HamroDukan App</span></span>
+            </button>
             <button type="button" class="nav-link" data-action="open-wizard" style="border:1px solid var(--border);padding:12px 14px;">
               <span class="nav-link-left">${I.plus}<span>Create Another Pasal</span></span>
             </button>
