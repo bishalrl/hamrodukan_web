@@ -1402,15 +1402,15 @@
         </nav>
 
         <!-- Clean Mobile "More" Bottom Sheet -->
-        <div class="sidebar-backdrop ${state.moreOpen ? 'open' : ''}" data-action="close-more"></div>
-        <div class="mobile-more-sheet ${state.moreOpen ? 'open' : ''}" aria-label="More Options">
-          <div class="sheet-handle"></div>
+        <div class="sidebar-backdrop ${state.moreOpen ? 'open' : ''}" data-action="close-more" aria-hidden="true"></div>
+        <div class="mobile-more-sheet ${state.moreOpen ? 'open' : ''}" id="hd-more-sheet" aria-label="More Options">
+          <div class="sheet-handle" data-action="close-more" title="Close"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <div>
               <strong style="font-size:15px;">${esc(shop.name)}</strong>
               <div style="font-size:12px;color:var(--muted);">${esc(state.user?.email)}</div>
             </div>
-            <button type="button" class="hd-icon-btn" data-action="close-more">×</button>
+            <button type="button" class="hd-icon-btn" data-action="close-more" aria-label="Close menu">×</button>
           </div>
           ${(state.shops || []).length > 1 ? `
             <div class="field" style="margin-bottom:12px;">
@@ -1427,10 +1427,10 @@
             <button type="button" class="nav-link ${state.section === 'settings' ? 'active' : ''}" data-section="settings" style="border:1px solid var(--border);padding:12px 14px;">
               <span class="nav-link-left">${I.settings}<span>Shop Profile, PAN/VAT &amp; Plan</span></span>
             </button>
-            <a href="${esc(shop.store_url)}" target="_blank" class="nav-link" style="border:1px solid var(--border);padding:12px 14px;">
+            <a href="${esc(shop.store_url)}" target="_blank" class="nav-link" data-close-sheet style="border:1px solid var(--border);padding:12px 14px;">
               <span class="nav-link-left">${I.store}<span>Open Live Website</span></span>${I.external}
             </a>
-            <button type="button" class="nav-link" data-pwa-install style="border:1px solid var(--border);padding:12px 14px;background:var(--brand-soft);color:var(--brand);">
+            <button type="button" class="nav-link" data-pwa-install data-close-sheet style="border:1px solid var(--border);padding:12px 14px;background:var(--brand-soft);color:var(--brand);">
               <span class="nav-link-left">${I.plus}<span>Install HamroDukan App</span></span>
             </button>
             <button type="button" class="nav-link" data-action="open-wizard" style="border:1px solid var(--border);padding:12px 14px;">

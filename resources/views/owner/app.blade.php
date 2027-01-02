@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ asset('portal/assets/icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('portal/assets/icons/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
-    <link rel="stylesheet" href="{{ asset('app/app.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('app/app.css') }}?v=3">
 </head>
 <body>
     <div id="hd-root">
@@ -45,10 +45,10 @@
             logoUrl: @json(asset('portal/assets/app_icon.png')),
         };
     </script>
-    <script src="{{ asset('app/icons.js') }}?v=2"></script>
-    <script src="{{ asset('app/api.js') }}?v=2"></script>
-    <script src="{{ asset('app/views.js') }}?v=2"></script>
-    <script src="{{ asset('app/app.js') }}?v=2"></script>
-    <script src="{{ asset('app/pwa-install.js') }}?v=2" defer></script>
+    <script src="{{ asset('app/icons.js') }}?v=3"></script>
+    <script src="{{ asset('app/api.js') }}?v=3"></script>
+    <script src="{{ asset('app/views.js') }}?v=3"></script>
+    <script src="{{ asset('app/app.js') }}?v=3"></script>
+    <script src="{{ asset('app/pwa-install.js') }}?v=3" defer></script>
 </body>
 </html>

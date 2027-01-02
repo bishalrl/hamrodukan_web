@@ -627,6 +627,12 @@
       return;
     }
 
+    if (e.target.closest('[data-close-sheet]') && state.moreOpen) {
+      state.moreOpen = false;
+      render();
+      return;
+    }
+
     const act = e.target.closest('[data-action]')?.dataset.action;
     if (act === 'toggle-more') { state.moreOpen = !state.moreOpen; render(); return; }
     if (act === 'close-more') { state.moreOpen = false; render(); return; }
@@ -834,6 +840,11 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (state.moreOpen) { state.moreOpen = false; render(); return; }
+      closeModal();
+      return;
+    }
     if (e.target.id === 'pos-search' && e.key === 'Enter') {
       e.preventDefault();
       const q = e.target.value.trim().toLowerCase();

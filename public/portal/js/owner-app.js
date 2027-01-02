@@ -694,8 +694,18 @@
     ui.cart = [];
     renderApp();
   });
+  function setSidebarOpen(open) {
+    document.getElementById('owner-sidebar')?.classList.toggle('open', open);
+    document.getElementById('owner-sidebar-backdrop')?.classList.toggle('open', open);
+  }
   document.getElementById('btn-mobile-menu').addEventListener('click', () => {
-    document.getElementById('owner-sidebar').classList.toggle('open');
+    const isOpen = document.getElementById('owner-sidebar').classList.contains('open');
+    setSidebarOpen(!isOpen);
+  });
+  document.getElementById('btn-close-sidebar')?.addEventListener('click', () => setSidebarOpen(false));
+  document.getElementById('owner-sidebar-backdrop')?.addEventListener('click', () => setSidebarOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setSidebarOpen(false);
   });
   document.getElementById('btn-quick-sale').addEventListener('click', () => {
     ui.route = 'pos';
@@ -711,7 +721,7 @@
     const navBtn = e.target.closest('[data-route]');
     if (navBtn) {
       ui.route = navBtn.dataset.route;
-      document.getElementById('owner-sidebar').classList.remove('open');
+      setSidebarOpen(false);
       renderApp();
       return;
     }

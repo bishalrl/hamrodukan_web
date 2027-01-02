@@ -153,13 +153,17 @@
 
   <!-- ==================== 3. MAIN OWNER WORKSPACE ==================== -->
   <div id="view-app" class="app-shell hidden">
+    <div id="owner-sidebar-backdrop" class="owner-sidebar-backdrop" aria-hidden="true"></div>
     <aside class="sidebar" id="owner-sidebar">
-      <div class="sidebar-brand">
-        <img src="assets/app_icon.png" alt="Hamro Pasal">
-        <div>
-          <strong>Hamro Pasal</strong>
-          <span>Owner Web Portal</span>
+      <div class="sidebar-brand" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/app_icon.png" alt="Hamro Pasal">
+          <div>
+            <strong>Hamro Pasal</strong>
+            <span>Owner Web Portal</span>
+          </div>
         </div>
+        <button type="button" id="btn-close-sidebar" class="btn btn-sm btn-outline mobile-menu-btn" aria-label="Close menu">×</button>
       </div>
 
       <div class="shop-selector-box">

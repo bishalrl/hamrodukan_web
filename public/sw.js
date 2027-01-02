@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hamrodukan-root-v2';
+const CACHE_NAME = 'hamrodukan-root-v3';
 const STATIC_SHELL = [
   '/manifest.json',
   '/portal/assets/icons/icon-192.png',
