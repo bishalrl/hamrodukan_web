@@ -253,17 +253,49 @@
         .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 600; }
         .footer-links a:hover { color: #fff; }
 
+        /* Mobile Quick-Jump Strip (always visible on mobile — no hidden menu) */
+        .mobile-subnav { display: none; }
+
         @media (max-width: 960px) {
-            .hero-grid { grid-template-columns: 1fr; }
+            .hero-grid { grid-template-columns: 1fr; gap: 28px; }
             .questions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .steps-grid, .features-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 720px) {
+            body { overflow-x: hidden; }
+            .container { padding: 0 16px; }
+            .nav { height: 60px; gap: 10px; }
+            .brand { font-size: 16.5px; gap: 8px; }
+            .brand img { width: 32px; height: 32px; }
             .nav-links { display: none; }
-            .hero { padding: 42px 0 50px; }
-            .section { padding: 52px 0; }
+            .nav-actions { gap: 6px; }
+            .nav-actions .btn-sm { padding: 7px 11px; font-size: 12.5px; }
+            .mobile-subnav {
+                display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px;
+                background: #fff; border-bottom: 1px solid var(--paper-dark);
+                scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            }
+            .mobile-subnav::-webkit-scrollbar { display: none; }
+            .mobile-subnav a {
+                white-space: nowrap; font-size: 12.5px; font-weight: 700;
+                color: var(--teal); background: var(--teal-soft);
+                padding: 6px 12px; border-radius: 999px; flex-shrink: 0;
+            }
+            .hero { padding: 32px 0 40px; }
+            .hero h1 { font-size: 30px; letter-spacing: -0.6px; }
+            .hero p.lead { font-size: 15px; margin-bottom: 20px; }
+            .hero-cta { flex-direction: column; }
+            .hero-cta .btn { width: 100%; min-height: 48px; }
+            .hero-metrics { gap: 10px; }
+            .hero-metrics strong { font-size: 20px; }
+            .preview-card { padding: 15px; border-radius: 18px; }
+            .mini-kpi strong { font-size: 17px; }
+            .section { padding: 44px 0; }
             .questions-grid { grid-template-columns: 1fr; }
-            .btn { padding: 11px 16px; font-size: 14px; }
+            .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .cta-band { padding: 34px 18px; border-radius: 20px; }
+            .cta-actions { flex-direction: column; }
+            .cta-actions .btn { width: 100%; min-height: 48px; }
         }
     </style>
 </head>
@@ -282,10 +314,19 @@
             </nav>
             <div class="nav-actions">
                 <a href="{{ route('login') }}" class="btn btn-sm btn-outline">Sign In</a>
-                <a href="{{ route('register') }}" class="btn btn-sm btn-saffron">Start Free Pasal</a>
+                <a href="{{ route('register') }}" class="btn btn-sm btn-saffron">Start Free</a>
             </div>
         </div>
     </header>
+    <div class="mobile-subnav" aria-label="Quick links">
+        <a href="#why">Why HamroDukan</a>
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        @if ($demoShop)
+            <a href="{{ route('store.show', $demoShop->slug) }}">Live Demo Store →</a>
+        @endif
+    </div>
 
     <section class="hero">
         <div class="container hero-grid">

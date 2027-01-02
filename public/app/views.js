@@ -205,6 +205,13 @@
 
         <div class="auth-main">
           <div class="auth-box">
+            <div class="mobile-auth-header">
+              <a href="${esc(boot.appOrigin || '/')}" class="sb-brand">
+                <img src="${esc(boot.logoUrl)}" alt="HamroDukan">
+                <span>HamroDukan</span>
+              </a>
+              <a href="${esc(boot.appOrigin || '/')}" style="font-size:12.5px;font-weight:600;color:var(--muted);">Home</a>
+            </div>
             <h2>${mode === 'register' ? 'Create your HamroDukan account' : mode === 'forgot' ? 'Reset your password' : 'Welcome back'}</h2>
             <p class="auth-sub">${mode === 'register' ? 'Start free and launch your own Pasal website right away.' : mode === 'forgot' ? 'Enter your account email to receive a 6-digit reset code.' : 'Sign in to manage your Pasal, bills, and live storefront.'}</p>
 
@@ -482,11 +489,11 @@
             <thead><tr><th>Bill No</th><th>Payment</th><th>Total</th><th>Profit</th><th></th></tr></thead>
             <tbody>
               ${state.sales.slice(0, 6).map((s) => `<tr>
-                <td><strong>${esc(s.bill_number)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(s.bs_date || fmtDate(s.sold_at))}</div></td>
-                <td><span class="badge ${s.status === 'cancelled' ? 'red' : s.payment_type === 'udhaar' ? 'amber' : 'brand'}">${esc(s.status === 'cancelled' ? 'Cancelled' : s.payment_type.toUpperCase())}</span></td>
-                <td><strong>${money(shop, s.total)}</strong></td>
-                <td style="color:var(--success);font-weight:600;">${s.status === 'cancelled' ? '—' : money(shop, s.profit)}</td>
-                <td><button class="btn btn-sm btn-outline" data-open-bill="${s.id}">Bill</button></td>
+                <td class="cell-primary"><strong>${esc(s.bill_number)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(s.bs_date || fmtDate(s.sold_at))}</div></td>
+                <td data-label="Payment"><span class="badge ${s.status === 'cancelled' ? 'red' : s.payment_type === 'udhaar' ? 'amber' : 'brand'}">${esc(s.status === 'cancelled' ? 'Cancelled' : s.payment_type.toUpperCase())}</span></td>
+                <td data-label="Total"><strong>${money(shop, s.total)}</strong></td>
+                <td data-label="Profit" style="color:var(--success);font-weight:600;">${s.status === 'cancelled' ? '—' : money(shop, s.profit)}</td>
+                <td data-label="Receipt"><button class="btn btn-sm btn-outline" data-open-bill="${s.id}">View Bill</button></td>
               </tr>`).join('')}
             </tbody>
           </table></div>` : `<div class="empty"><strong>No bills yet</strong>Record your first sale to see live profit &amp; Nepal invoices.</div>`}
@@ -556,7 +563,7 @@
             </div>` : `<div class="empty"><strong>No matching products</strong>Add products under Inventory to start billing.</div>`}
           </div>
 
-          <div class="card" style="position:sticky;top:78px;">
+          <div class="card" id="hd-pos-bill-card" style="position:sticky;top:78px;">
             <div class="card-head">
               <h3>Current Bill</h3>
               ${cart.length ? `<button class="btn btn-sm btn-ghost" data-action="pos-clear">Clear</button>` : ''}
@@ -624,6 +631,15 @@
             </div>
           </div>
         </div>
+        ${cart.length ? `
+          <div class="pos-mobile-bar">
+            <div>
+              <div style="font-size:11.5px;opacity:0.88;">${cart.length} item(s) in bill</div>
+              <strong style="font-size:16px;">${money(shop, total)}</strong>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" onclick="document.getElementById('hd-pos-bill-card')?.scrollIntoView({behavior:'smooth'})">Review &amp; Save Bill ↓</button>
+          </div>
+        ` : ''}
       ` : `
         <div class="card">
           <div class="card-head">
@@ -634,14 +650,14 @@
             <thead><tr><th>Bill No</th><th>Date (B.S. / A.D.)</th><th>Buyer / Items</th><th>Mode</th><th>Total</th><th>Profit</th><th>Actions</th></tr></thead>
             <tbody>
               ${state.sales.map((s) => `<tr>
-                <td><strong>${esc(s.bill_number)}</strong>${s.status === 'cancelled' ? ' <span class="badge red">Cancelled</span>' : ''}</td>
-                <td style="font-size:12px;color:var(--muted);">${s.bs_date ? `<strong>${esc(s.bs_date)}</strong><br>` : ''}${fmtDate(s.sold_at)}</td>
-                <td>${esc(s.buyer_name || s.customer_name || 'Walk-in')}<div style="font-size:12px;color:var(--muted);">${(s.items || []).length} item(s)</div></td>
-                <td><span class="badge ${s.payment_type === 'udhaar' ? 'amber' : 'brand'}">${esc(s.payment_type.toUpperCase())}</span></td>
-                <td><strong>${money(shop, s.total)}</strong></td>
-                <td style="color:var(--success);font-weight:600;">${s.status === 'cancelled' ? '—' : money(shop, s.profit)}</td>
-                <td>
-                  <div style="display:flex;gap:6px;">
+                <td class="cell-primary"><strong>${esc(s.bill_number)}</strong>${s.status === 'cancelled' ? ' <span class="badge red">Cancelled</span>' : ''}</td>
+                <td data-label="Date" style="font-size:12px;color:var(--muted);">${s.bs_date ? `<strong>${esc(s.bs_date)}</strong> · ` : ''}${fmtDate(s.sold_at)}</td>
+                <td data-label="Buyer">${esc(s.buyer_name || s.customer_name || 'Walk-in')} (${(s.items || []).length} items)</td>
+                <td data-label="Mode"><span class="badge ${s.payment_type === 'udhaar' ? 'amber' : 'brand'}">${esc(s.payment_type.toUpperCase())}</span></td>
+                <td data-label="Total"><strong>${money(shop, s.total)}</strong></td>
+                <td data-label="Profit" style="color:var(--success);font-weight:600;">${s.status === 'cancelled' ? '—' : money(shop, s.profit)}</td>
+                <td data-label="Actions">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
                     <button class="btn btn-sm btn-outline" data-open-bill="${s.id}">View / Print</button>
                     ${s.status === 'done' ? `<button class="btn btn-sm btn-danger" data-cancel-sale="${s.id}">Cancel</button>` : ''}
                   </div>
@@ -688,7 +704,7 @@
             <thead><tr><th>Product</th><th>Buy / Sell</th><th>Stock</th><th>Online Store</th><th>Actions</th></tr></thead>
             <tbody>
               ${products.map((p) => `<tr>
-                <td>
+                <td class="cell-primary">
                   <div style="display:flex;align-items:center;gap:10px;">
                     ${thumb(p.image_url, p.name)}
                     <div>
@@ -697,19 +713,18 @@
                     </div>
                   </div>
                 </td>
-                <td>
-                  <div style="font-size:11.5px;color:var(--muted);">Buy ${money(shop, p.buy_price)}</div>
-                  <strong>${money(shop, p.sell_price)} / ${esc(p.unit)}</strong>
+                <td data-label="Price">
+                  <span><small style="color:var(--muted);">Buy ${money(shop, p.buy_price)} · </small><strong>${money(shop, p.sell_price)} / ${esc(p.unit)}</strong></span>
                 </td>
-                <td><span class="badge ${p.is_low_stock ? 'red' : 'green'}">${qty(p.stock_qty)} ${esc(p.unit)}</span></td>
-                <td>
+                <td data-label="Stock"><span class="badge ${p.is_low_stock ? 'red' : 'green'}">${qty(p.stock_qty)} ${esc(p.unit)}</span></td>
+                <td data-label="Online Store">
                   <label class="switch">
                     <input type="checkbox" data-toggle-online="${p.id}" ${p.is_visible_online ? 'checked' : ''}>
                     <span class="slider"></span>
                   </label>
                 </td>
-                <td>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <td data-label="Actions">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
                     <button class="btn btn-sm btn-outline" data-edit-product="${p.id}">Edit</button>
                     <button class="btn btn-sm btn-outline" data-barcode-product="${p.id}">Barcode</button>
                     <button class="btn btn-sm btn-danger" data-del-product="${p.id}">Remove</button>
@@ -732,10 +747,10 @@
             <thead><tr><th>Product</th><th>Remaining</th><th>Alert Level</th><th></th></tr></thead>
             <tbody>
               ${lowStock.map((p) => `<tr>
-                <td><strong>${esc(p.name)}</strong></td>
-                <td><span class="badge red">${qty(p.stock_qty)} ${esc(p.unit)}</span></td>
-                <td>${p.low_stock_level ?? 0} ${esc(p.unit)}</td>
-                <td><button class="btn btn-sm btn-outline" data-adjust-prod="${p.id}">Adjust</button></td>
+                <td class="cell-primary"><strong>${esc(p.name)}</strong></td>
+                <td data-label="Remaining"><span class="badge red">${qty(p.stock_qty)} ${esc(p.unit)}</span></td>
+                <td data-label="Alert Level">${p.low_stock_level ?? 0} ${esc(p.unit)}</td>
+                <td data-label="Action"><button class="btn btn-sm btn-outline" data-adjust-prod="${p.id}">Adjust</button></td>
               </tr>`).join('')}
             </tbody>
           </table></div>` : `<div class="empty"><strong>All shelves are stocked!</strong>No items are below their low-stock threshold.</div>`}
@@ -750,10 +765,10 @@
             <thead><tr><th>Supplier</th><th>Date</th><th>Total</th><th>Paid</th></tr></thead>
             <tbody>
               ${state.purchases.map((pur) => `<tr>
-                <td><strong>${esc(pur.supplier || 'Wholesaler')}</strong><div style="font-size:12px;color:var(--muted);">${esc(pur.note || '')}</div></td>
-                <td style="font-size:12.5px;color:var(--muted);">${fmtDate(pur.purchased_at)}</td>
-                <td><strong>${money(shop, pur.total)}</strong></td>
-                <td style="color:${Number(pur.amount_paid) < Number(pur.total) ? 'var(--danger)' : 'var(--success)'};font-weight:600;">${money(shop, pur.amount_paid)}</td>
+                <td class="cell-primary"><strong>${esc(pur.supplier || 'Wholesaler')}</strong><div style="font-size:12px;color:var(--muted);">${esc(pur.note || '')}</div></td>
+                <td data-label="Date" style="font-size:12.5px;color:var(--muted);">${fmtDate(pur.purchased_at)}</td>
+                <td data-label="Total"><strong>${money(shop, pur.total)}</strong></td>
+                <td data-label="Paid" style="color:${Number(pur.amount_paid) < Number(pur.total) ? 'var(--danger)' : 'var(--success)'};font-weight:600;">${money(shop, pur.amount_paid)}</td>
               </tr>`).join('')}
             </tbody>
           </table></div>` : `<div class="empty"><strong>No purchases logged yet</strong>Log wholesaler restocks to automatically update inventory &amp; supplier dues.</div>`}
@@ -765,14 +780,13 @@
             <button class="btn btn-sm btn-outline" data-action="modal-adjust">Manual Correction</button>
           </div>
           ${(state.movements || []).length ? `<div class="table-wrap"><table class="hd-table">
-            <thead><tr><th>Date</th><th>Product</th><th>Change</th><th>Resulting</th><th>Reason</th></tr></thead>
+            <thead><tr><th>Product &amp; Date</th><th>Change</th><th>Resulting</th><th>Reason</th></tr></thead>
             <tbody>
               ${state.movements.map((m) => `<tr>
-                <td style="font-size:12px;color:var(--muted);">${fmtDate(m.created_at)}</td>
-                <td><strong>${esc(m.product?.name || `#${m.product_id}`)}</strong></td>
-                <td><span class="badge ${Number(m.delta) >= 0 ? 'green' : 'amber'}">${Number(m.delta) >= 0 ? '+' : ''}${qty(m.delta)}</span></td>
-                <td>${qty(m.resulting_qty)}</td>
-                <td><span class="badge">${esc(m.reason)}</span> <span style="font-size:12px;color:var(--muted);">${esc(m.note || '')}</span></td>
+                <td class="cell-primary"><strong>${esc(m.product?.name || `#${m.product_id}`)}</strong><div style="font-size:11.5px;color:var(--muted);">${fmtDate(m.created_at)}</div></td>
+                <td data-label="Change"><span class="badge ${Number(m.delta) >= 0 ? 'green' : 'amber'}">${Number(m.delta) >= 0 ? '+' : ''}${qty(m.delta)}</span></td>
+                <td data-label="Resulting">${qty(m.resulting_qty)}</td>
+                <td data-label="Reason"><span class="badge">${esc(m.reason)}</span> <span style="font-size:12px;color:var(--muted);">${esc(m.note || '')}</span></td>
               </tr>`).join('')}
             </tbody>
           </table></div>` : `<div class="empty">No stock movements logged yet.</div>`}
@@ -914,13 +928,13 @@
               <thead><tr><th>Customer</th><th>Balance</th><th>Actions</th></tr></thead>
               <tbody>
                 ${customers.map((c) => `<tr>
-                  <td>
+                  <td class="cell-primary">
                     <a href="#" data-select-customer="${c.id}" style="font-weight:700;color:var(--ink);">${esc(c.name)}</a>
                     <div style="font-size:12px;color:var(--muted);">${esc(c.phone || 'No phone')}</div>
                   </td>
-                  <td><strong style="color:${Number(c.balance) > 0 ? 'var(--accent-hover)' : 'var(--success)'};">${money(shop, c.balance)}</strong></td>
-                  <td>
-                    <div style="display:flex;gap:6px;">
+                  <td data-label="Balance"><strong style="color:${Number(c.balance) > 0 ? 'var(--accent-hover)' : 'var(--success)'};">${money(shop, c.balance)}</strong></td>
+                  <td data-label="Actions">
+                    <div style="display:flex;gap:6px;justify-content:flex-end;">
                       <button class="btn btn-sm btn-outline" data-pay-customer="${c.id}">Receive</button>
                       ${Number(c.balance) > 0 ? `<button class="btn btn-sm btn-wa" data-remind-customer="${c.id}">Remind</button>` : ''}
                     </div>
@@ -958,14 +972,13 @@
             <button class="btn btn-sm btn-accent" data-action="modal-expense">${I.plus} Add Expense</button>
           </div>
           ${(state.expenses || []).length ? `<div class="table-wrap"><table class="hd-table">
-            <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr></thead>
+            <thead><tr><th>Category &amp; Date</th><th>Amount</th><th>Note</th><th></th></tr></thead>
             <tbody>
               ${state.expenses.map((e) => `<tr>
-                <td style="font-size:12px;color:var(--muted);">${fmtDate(e.expense_date)}</td>
-                <td><span class="badge">${esc(e.category)}</span></td>
-                <td><strong>${money(shop, e.amount)}</strong></td>
-                <td style="font-size:12.5px;">${esc(e.note || '')}</td>
-                <td><button class="btn btn-sm btn-danger" data-del-expense="${e.id}">Delete</button></td>
+                <td class="cell-primary"><span class="badge">${esc(e.category)}</span> <span style="font-size:12px;color:var(--muted);margin-left:6px;">${fmtDate(e.expense_date)}</span></td>
+                <td data-label="Amount"><strong>${money(shop, e.amount)}</strong></td>
+                <td data-label="Note" style="font-size:12.5px;">${esc(e.note || '—')}</td>
+                <td data-label="Action"><button class="btn btn-sm btn-danger" data-del-expense="${e.id}">Delete</button></td>
               </tr>`).join('')}
             </tbody>
           </table></div>` : `<div class="empty"><strong>No expenses logged</strong>Log rent, electricity, salary, or transport to track true net profit.</div>`}
@@ -980,10 +993,10 @@
             <thead><tr><th>Supplier</th><th>Amount Owed</th><th>Note</th><th></th></tr></thead>
             <tbody>
               ${state.dues.filter((d) => Number(d.amount_owed) > 0).map((d) => `<tr>
-                <td><strong>${esc(d.supplier)}</strong></td>
-                <td><strong style="color:var(--danger);">${money(shop, d.amount_owed)}</strong></td>
-                <td style="font-size:12.5px;color:var(--muted);">${esc(d.note || '')}</td>
-                <td><button class="btn btn-sm btn-outline" data-pay-due="${d.id}">Record Payment</button></td>
+                <td class="cell-primary"><strong>${esc(d.supplier)}</strong></td>
+                <td data-label="Owed"><strong style="color:var(--danger);">${money(shop, d.amount_owed)}</strong></td>
+                <td data-label="Note" style="font-size:12.5px;color:var(--muted);">${esc(d.note || '—')}</td>
+                <td data-label="Action"><button class="btn btn-sm btn-outline" data-pay-due="${d.id}">Record Payment</button></td>
               </tr>`).join('')}
             </tbody>
           </table></div>` : `<div class="empty"><strong>No pending supplier dues!</strong></div>`}
@@ -1195,16 +1208,72 @@
 
         <div class="main-wrap">
           <header class="topbar">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <button type="button" class="hd-icon-btn menu-toggle" id="btn-menu">${I.menu}</button>
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
               <div class="topbar-title">${titles[state.section] || 'Overview'}</div>
             </div>
             <div class="topbar-actions">
-              <a href="${esc(shop.store_url)}" target="_blank" class="btn btn-sm btn-outline">My Website ${I.external}</a>
+              <a href="${esc(shop.store_url)}" target="_blank" class="btn btn-sm btn-outline topbar-hide-mobile">My Website ${I.external}</a>
               <button type="button" class="btn btn-sm btn-accent" data-go="billing">${I.plus} New Bill</button>
             </div>
           </header>
           <main class="content">${bodyHtml}</main>
+        </div>
+
+        <!-- Always-visible Native-Style Mobile Bottom Navigation (no hidden 3-dot/hamburger) -->
+        <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+          <button type="button" class="mb-nav-btn ${state.section === 'overview' && !state.moreOpen ? 'active' : ''}" data-section="overview">
+            ${I.home}<span>Home</span>
+          </button>
+          <button type="button" class="mb-nav-btn ${state.section === 'billing' && !state.moreOpen ? 'active' : ''}" data-section="billing">
+            ${I.receipt}<span>Bill</span>
+          </button>
+          <button type="button" class="mb-nav-btn ${state.section === 'inventory' && !state.moreOpen ? 'active' : ''}" data-section="inventory">
+            ${I.box}<span>Products</span>
+            ${(state.dashboard?.low_stock_count || 0) > 0 ? `<span class="mb-dot">${state.dashboard.low_stock_count}</span>` : ''}
+          </button>
+          <button type="button" class="mb-nav-btn ${state.section === 'storefront' && !state.moreOpen ? 'active' : ''}" data-section="storefront">
+            ${I.store}<span>Website</span>
+            ${(state.dashboard?.pending_orders_count || 0) > 0 ? `<span class="mb-dot">${state.dashboard.pending_orders_count}</span>` : ''}
+          </button>
+          <button type="button" class="mb-nav-btn ${state.moreOpen || ['finance', 'settings'].includes(state.section) ? 'active' : ''}" data-action="toggle-more">
+            ${I.wallet}<span>More</span>
+          </button>
+        </nav>
+
+        <!-- Clean Mobile "More" Bottom Sheet -->
+        <div class="sidebar-backdrop ${state.moreOpen ? 'open' : ''}" data-action="close-more"></div>
+        <div class="mobile-more-sheet ${state.moreOpen ? 'open' : ''}" aria-label="More Options">
+          <div class="sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div>
+              <strong style="font-size:15px;">${esc(shop.name)}</strong>
+              <div style="font-size:12px;color:var(--muted);">${esc(state.user?.email)}</div>
+            </div>
+            <button type="button" class="hd-icon-btn" data-action="close-more">×</button>
+          </div>
+          ${(state.shops || []).length > 1 ? `
+            <div class="field" style="margin-bottom:12px;">
+              <label>Switch Pasal</label>
+              <select id="hd-shop-select-mobile">
+                ${state.shops.map((s) => `<option value="${s.id}" ${String(s.id) === String(shop.id) ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+          <div style="display:grid;gap:8px;">
+            <button type="button" class="nav-link ${state.section === 'finance' ? 'active' : ''}" data-section="finance" style="border:1px solid var(--border);padding:12px 14px;">
+              <span class="nav-link-left">${I.wallet}<span>Udhaar, Expenses &amp; Reports</span></span>
+            </button>
+            <button type="button" class="nav-link ${state.section === 'settings' ? 'active' : ''}" data-section="settings" style="border:1px solid var(--border);padding:12px 14px;">
+              <span class="nav-link-left">${I.settings}<span>Shop Profile, PAN/VAT &amp; Plan</span></span>
+            </button>
+            <a href="${esc(shop.store_url)}" target="_blank" class="nav-link" style="border:1px solid var(--border);padding:12px 14px;">
+              <span class="nav-link-left">${I.store}<span>Open Live Website</span></span>${I.external}
+            </a>
+            <button type="button" class="nav-link" data-action="open-wizard" style="border:1px solid var(--border);padding:12px 14px;">
+              <span class="nav-link-left">${I.plus}<span>Create Another Pasal</span></span>
+            </button>
+            <button type="button" class="btn btn-danger" id="btn-logout" style="width:100%;margin-top:4px;">${I.logout} Sign Out</button>
+          </div>
         </div>
       </div>
     `;

@@ -20,6 +20,7 @@
     section: 'overview',
     subTab: '',
     sidebarOpen: false,
+    moreOpen: false,
     dashFilter: 'today',
     dashboard: null,
     products: [],
@@ -538,6 +539,7 @@
       state.section = secBtn.dataset.section;
       state.subTab = '';
       state.sidebarOpen = false;
+      state.moreOpen = false;
       clearFormFeedback();
       render();
       return;
@@ -549,6 +551,7 @@
       state.section = sec;
       state.subTab = sub || '';
       state.sidebarOpen = false;
+      state.moreOpen = false;
       clearFormFeedback();
       render();
       return;
@@ -625,7 +628,9 @@
     }
 
     const act = e.target.closest('[data-action]')?.dataset.action;
-    if (act === 'open-wizard') { state.showWizard = true; clearFormFeedback(); render(); return; }
+    if (act === 'toggle-more') { state.moreOpen = !state.moreOpen; render(); return; }
+    if (act === 'close-more') { state.moreOpen = false; render(); return; }
+    if (act === 'open-wizard') { state.showWizard = true; state.moreOpen = false; clearFormFeedback(); render(); return; }
     if (act === 'cancel-wizard') { state.showWizard = false; clearFormFeedback(); render(); return; }
     if (act === 'pos-clear') { state.cart = []; render(); return; }
     if (act === 'modal-product') { openProductModal(); return; }
@@ -818,10 +823,11 @@
   });
 
   document.addEventListener('change', async (e) => {
-    if (e.target.id === 'hd-shop-select') {
+    if (e.target.id === 'hd-shop-select' || e.target.id === 'hd-shop-select-mobile') {
       const next = state.shops.find((s) => String(s.id) === e.target.value);
       if (next) {
         state.activeShop = next;
+        state.moreOpen = false;
         Api.setActiveShopId(next.id);
         state.cart = [];
         state.storeTpl = '';
