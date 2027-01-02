@@ -733,7 +733,32 @@
       try {
         const res = await Api.customerDetail(selCust.dataset.selectCustomer);
         state.selectedCustomerDetail = res.data;
-        render();
+        if (window.innerWidth <= 860) {
+          const c = res.data;
+          openModal(`${c.name} — Udhaar Ledger`, `
+            <div style="padding:12px;background:var(--surface-subtle);border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span>Balance Owed</span>
+              <strong style="font-size:18px;color:var(--accent-hover);">${money(state.activeShop, c.balance)}</strong>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+              <button type="button" class="btn btn-sm" data-pay-customer="${c.id}">Receive Payment</button>
+              ${Number(c.balance) > 0 ? `<button type="button" class="btn btn-sm btn-wa" data-remind-customer="${c.id}">WhatsApp Remind</button>` : ''}
+            </div>
+            ${(c.ledger_entries || []).length ? `<div class="m-list">
+              ${c.ledger_entries.map((l) => `
+                <div class="m-item" style="padding:10px 12px;gap:4px;">
+                  <div class="m-item-top">
+                    <span class="badge ${l.type === 'credit' ? 'amber' : 'green'}">${esc(l.type.toUpperCase())}</span>
+                    <strong>${money(state.activeShop, l.amount)}</strong>
+                  </div>
+                  <div class="m-item-sub">${Views.fmtDate(l.entry_date)}${l.note ? ` · ${esc(l.note)}` : ''}</div>
+                </div>
+              `).join('')}
+            </div>` : `<div class="empty">No ledger transactions yet.</div>`}
+          `);
+        } else {
+          render();
+        }
       } catch (err) { handleError(err); }
       return;
     }

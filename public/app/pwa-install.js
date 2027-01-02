@@ -109,7 +109,8 @@
   }
 
   function showInstallBanner() {
-    if (!isMobile || sessionStorage.getItem(dismissedKey) === '1' || document.getElementById('hd-pwa-bar')) return;
+    // Only show floating banner on the public homepage (inside /app, Install sits cleanly in More sheet so it never overlaps Bottom Nav or POS Cart bar)
+    if (!isMobile || window.location.pathname !== '/' || sessionStorage.getItem(dismissedKey) === '1' || document.getElementById('hd-pwa-bar')) return;
     const bar = document.createElement('div');
     bar.id = 'hd-pwa-bar';
     const hasBottomNav = Boolean(document.querySelector('.mobile-bottom-nav'));

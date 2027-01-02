@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $shop->name }} — Order Online &amp; Pickup</title>
     <meta name="description" content="Browse live stock and prices at {{ $shop->name }}. Reserve items and send your order on WhatsApp for quick shop pickup.">
-    <link rel="stylesheet" href="{{ asset('store/store.css') }}">
+    <link rel="stylesheet" href="{{ asset('store/store.css') }}?v=2">
 </head>
 <body class="tpl-{{ $shop->theme_template ?: 'classic-kirana' }}" style="--teal: {{ $shop->accent_color ?: '#0F5C4C' }};">
     <nav style="background:#fff;border-bottom:1px solid var(--border);padding:10px 0;">
