@@ -31,9 +31,17 @@ body {
 .hero {
   background: linear-gradient(135deg, var(--teal) 0%, #0b463a 100%);
   color: #fff;
-  padding: 24px 0 28px;
-  box-shadow: 0 6px 20px rgba(10, 66, 54, 0.18);
+  padding: 28px 0 32px;
+  box-shadow: 0 6px 20px rgba(10, 66, 54, 0.16);
 }
+body.tpl-fresh-mart { --bg: #F3FAF6; }
+body.tpl-fresh-mart .hero { background: linear-gradient(135deg, var(--teal) 0%, #14532D 100%); padding: 36px 0 40px; }
+body.tpl-fresh-mart .card { border-radius: 18px; border-color: #D1EAD9; }
+
+body.tpl-minimal-bazaar { --bg: #FFFFFF; }
+body.tpl-minimal-bazaar .hero { background: #111827; box-shadow: none; padding: 32px 0; }
+body.tpl-minimal-bazaar .card { border-radius: 10px; border-color: #E5E7EB; }
+body.tpl-minimal-bazaar .controls { background: rgba(255, 255, 255, 0.96); }
 .hero-inner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .shop-avatar {
   width: 64px; height: 64px; border-radius: 18px;

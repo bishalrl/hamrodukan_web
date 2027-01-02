@@ -21,6 +21,14 @@ class Shop extends Model
         'phone',
         'address',
         'logo_path',
+        'theme_template',
+        'accent_color',
+        'tagline',
+        'banner_path',
+        'opening_hours',
+        'delivery_enabled',
+        'delivery_fee',
+        'min_order_amount',
         'language_code',
         'currency_code',
         'currency_symbol',
@@ -32,6 +40,7 @@ class Shop extends Model
         'bill_prefix',
         'next_bill_number',
         'vat_percent',
+        'vat_mode',
     ];
 
     protected function casts(): array
@@ -39,8 +48,11 @@ class Shop extends Model
         return [
             'store_paused' => 'boolean',
             'onboarded' => 'boolean',
+            'delivery_enabled' => 'boolean',
             'next_bill_number' => 'integer',
             'vat_percent' => 'float',
+            'delivery_fee' => 'float',
+            'min_order_amount' => 'float',
         ];
     }
 
@@ -124,6 +136,18 @@ class Shop extends Model
         }
 
         return Storage::disk('public')->url($this->logo_path);
+    }
+
+    public function getBannerUrlAttribute(): ?string
+    {
+        if (empty($this->banner_path)) {
+            return null;
+        }
+        if (Str::startsWith($this->banner_path, ['http://', 'https://'])) {
+            return $this->banner_path;
+        }
+
+        return Storage::disk('public')->url($this->banner_path);
     }
 
     public function canAddProduct(): bool

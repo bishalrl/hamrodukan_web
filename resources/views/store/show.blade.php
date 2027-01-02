@@ -7,7 +7,13 @@
     <meta name="description" content="Browse live stock and prices at {{ $shop->name }}. Reserve items and send your order on WhatsApp for quick shop pickup.">
     <link rel="stylesheet" href="{{ asset('store/store.css') }}">
 </head>
-<body>
+<body class="tpl-{{ $shop->theme_template ?: 'classic-kirana' }}" style="--teal: {{ $shop->accent_color ?: '#0F5C4C' }};">
+    <nav style="background:#fff;border-bottom:1px solid var(--border);padding:10px 0;">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+            <a href="{{ route('home') }}" style="font-weight:800;color:var(--teal);text-decoration:none;">HamroDukan</a>
+            <a href="{{ route('register') }}" style="color:var(--muted);text-decoration:none;font-weight:600;">Launch your own shop →</a>
+        </div>
+    </nav>
     @include('store.partials.hero')
     @include('store.partials.controls')
 

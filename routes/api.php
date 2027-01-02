@@ -32,18 +32,25 @@ Route::prefix('v1')->group(function () {
 
     // Public Online Storefront & Order Placement (WhatsApp pickup/delivery flow)
     Route::get('/store/{slug}', [OnlineStoreController::class, 'show'])->name('api.store.show');
-    Route::post('/store/{slug}/orders', [OnlineOrderController::class, 'store'])->name('api.store.orders.store');
+    Route::post('/store/{slug}/orders', [OnlineOrderController::class, 'store'])
+        ->middleware('throttle:20,1')
+        ->name('api.store.orders.store');
 
-    // Auth
+    // Auth (rate limited)
     Route::get('/auth/google/config', [AuthController::class, 'googleConfig'])->name('api.auth.google.config');
-    Route::post('/auth/google', [AuthController::class, 'googleLogin'])->name('api.auth.google');
-    Route::post('/auth/register', [AuthController::class, 'register'])->name('api.auth.register');
-    Route::post('/auth/login', [AuthController::class, 'login'])->name('api.auth.login');
+    Route::middleware('throttle:15,1')->group(function () {
+        Route::post('/auth/google', [AuthController::class, 'googleLogin'])->name('api.auth.google');
+        Route::post('/auth/register', [AuthController::class, 'register'])->name('api.auth.register');
+        Route::post('/auth/login', [AuthController::class, 'login'])->name('api.auth.login');
+        Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword'])->name('api.auth.forgot');
+        Route::post('/auth/reset-password', [AuthController::class, 'resetPassword'])->name('api.auth.reset');
+    });
 
     // Authenticated Shop Owner APIs
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/auth/me', [AuthController::class, 'me'])->name('api.auth.me');
         Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.auth.logout');
+        Route::post('/auth/change-password', [AuthController::class, 'changePassword'])->name('api.auth.change-password');
         Route::post('/shops', [ShopController::class, 'store'])->name('api.shops.store');
         Route::delete('/account', [ShopController::class, 'deleteAccount'])->name('api.account.delete');
 

@@ -81,9 +81,13 @@ class SaleService
             }
 
             $discount = max(0.0, (float) ($data['discount'] ?? 0));
-            $total = max(0.0, round($grossTotal - $discount, 2));
-            $profit = round($grossProfit - $discount, 2);
+            $vatPercent = (float) ($shopLocked->vat_percent ?? 0);
+            $vatMode = $shopLocked->vat_mode ?: 'inclusive';
+            $tax = NepalBillHelper::computeTax($grossTotal, $discount, $vatPercent, $vatMode);
+            $total = $tax['total'];
+            $profit = round($grossProfit - $tax['discount'], 2);
             $soldAt = ! empty($data['sold_at']) ? Carbon::parse($data['sold_at']) : now();
+            $bs = NepalBillHelper::toBsAndFiscalYear($soldAt);
 
             $billNumber = $shopLocked->nextFormattedBillNumber();
             $shopLocked->increment('next_bill_number');
@@ -91,10 +95,18 @@ class SaleService
             $sale = Sale::create([
                 'shop_id' => $shopLocked->id,
                 'customer_id' => $customer?->id,
+                'buyer_name' => ! empty($data['buyer_name']) ? trim((string) $data['buyer_name']) : ($customer?->name),
+                'buyer_address' => ! empty($data['buyer_address']) ? trim((string) $data['buyer_address']) : null,
+                'buyer_pan' => ! empty($data['buyer_pan']) ? trim((string) $data['buyer_pan']) : null,
                 'client_id' => $data['client_id'] ?? null,
                 'sold_at' => $soldAt,
+                'bs_date' => $bs['bs_date'],
+                'fiscal_year' => $bs['fiscal_year'],
+                'subtotal' => $tax['subtotal'],
+                'discount' => $tax['discount'],
+                'taxable_amount' => $tax['taxable_amount'],
+                'vat_amount' => $tax['vat_amount'],
                 'total' => $total,
-                'discount' => $discount,
                 'profit' => $profit,
                 'payment_type' => $data['payment_type'],
                 'status' => 'done',
@@ -105,7 +117,8 @@ class SaleService
                 'shop_phone_snapshot' => $shopLocked->phone,
                 'pan_number_snapshot' => $shopLocked->pan_number,
                 'vat_number_snapshot' => $shopLocked->vat_number,
-                'vat_percent_snapshot' => $shopLocked->vat_percent,
+                'vat_percent_snapshot' => $vatPercent,
+                'vat_mode_snapshot' => $vatMode,
             ]);
 
             foreach ($linePayloads as $line) {

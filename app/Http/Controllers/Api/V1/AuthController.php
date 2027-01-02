@@ -152,11 +152,11 @@ class AuthController extends Controller
     public function register(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
+            'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:30', 'unique:users,phone'],
-            'password' => ['required', 'string', 'min:6'],
-            'shop_name' => ['required', 'string', 'max:150'],
+            'phone' => ['nullable', 'string', 'min:7', 'max:30', 'unique:users,phone'],
+            'password' => ['required', 'string', 'min:6', 'max:100'],
+            'shop_name' => ['nullable', 'string', 'min:2', 'max:150'],
             'address' => ['nullable', 'string', 'max:255'],
             'language_code' => ['nullable', 'string', 'in:en,hi,ne'],
             'currency_code' => ['nullable', 'string', 'max:10'],
@@ -166,42 +166,47 @@ class AuthController extends Controller
 
         [$user, $shop, $token] = DB::transaction(function () use ($validated) {
             $user = User::create([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
-                'phone' => $validated['phone'] ?? null,
+                'name' => trim($validated['name']),
+                'email' => strtolower(trim($validated['email'])),
+                'phone' => ! empty($validated['phone']) ? trim($validated['phone']) : null,
                 'password' => Hash::make($validated['password']),
+                'auth_provider' => 'email',
                 'role' => 'owner',
                 'is_active' => true,
             ]);
 
-            $shop = Shop::create([
-                'user_id' => $user->id,
-                'name' => $validated['shop_name'],
-                'owner_name' => $validated['name'],
-                'phone' => $validated['phone'] ?? '',
-                'address' => $validated['address'] ?? '',
-                'language_code' => $validated['language_code'] ?? 'en',
-                'currency_code' => $validated['currency_code'] ?? 'NPR',
-                'currency_symbol' => $validated['currency_symbol'] ?? '₹',
-                'plan' => 'free',
-                'onboarded' => true,
-            ]);
+            $shop = null;
+            if (! empty($validated['shop_name'])) {
+                $shop = Shop::create([
+                    'user_id' => $user->id,
+                    'name' => trim($validated['shop_name']),
+                    'owner_name' => trim($validated['name']),
+                    'phone' => trim((string) ($validated['phone'] ?? '')),
+                    'address' => trim((string) ($validated['address'] ?? '')),
+                    'language_code' => $validated['language_code'] ?? 'en',
+                    'currency_code' => $validated['currency_code'] ?? 'NPR',
+                    'currency_symbol' => $validated['currency_symbol'] ?? 'Rs.',
+                    'opening_hours' => '7:00 AM – 9:00 PM Daily',
+                    'theme_template' => 'classic-kirana',
+                    'accent_color' => '#0F5C4C',
+                    'plan' => 'free',
+                    'onboarded' => true,
+                ]);
+            }
 
-            $token = $user->createToken($validated['device_name'] ?? 'hamropasal-app')->plainTextToken;
+            $token = $user->createToken($validated['device_name'] ?? 'hamrodukan-web')->plainTextToken;
 
             return [$user, $shop, $token];
         });
 
+        $shops = $user->shops()->get();
+
         return response()->json([
             'token' => $token,
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'phone' => $user->phone,
-                'role' => $user->role,
-            ],
-            'shop' => new ShopResource($shop),
+            'needs_shop_setup' => $shops->isEmpty(),
+            'user' => $this->serializeUser($user),
+            'shop' => $shop ? new ShopResource($shop) : null,
+            'shops' => ShopResource::collection($shops),
         ], 201);
     }
 
@@ -213,15 +218,15 @@ class AuthController extends Controller
             'device_name' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $login = trim($validated['email']);
+        $login = strtolower(trim($validated['email']));
         $user = User::query()
-            ->where('email', $login)
-            ->orWhere('phone', $login)
+            ->whereRaw('LOWER(email) = ?', [$login])
+            ->orWhere('phone', trim($validated['email']))
             ->first();
 
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'email' => ['The provided email/phone or password is incorrect.'],
             ]);
         }
 
@@ -229,20 +234,86 @@ class AuthController extends Controller
             return response()->json(['message' => 'This account is deactivated.'], 403);
         }
 
-        $token = $user->createToken($validated['device_name'] ?? 'hamropasal-app')->plainTextToken;
-        $shop = $user->primaryShop;
+        $token = $user->createToken($validated['device_name'] ?? 'hamrodukan-web')->plainTextToken;
+        $shops = $user->shops()->get();
+        $shop = $shops->first();
 
         return response()->json([
             'token' => $token,
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'phone' => $user->phone,
-                'role' => $user->role,
-            ],
+            'needs_shop_setup' => $shops->isEmpty(),
+            'user' => $this->serializeUser($user),
             'shop' => $shop ? new ShopResource($shop) : null,
+            'shops' => ShopResource::collection($shops),
         ]);
+    }
+
+    public function changePassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:6', 'max:100', 'confirmed'],
+        ]);
+
+        $user = $request->user();
+        if (! Hash::check($validated['current_password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['Your current password is incorrect.'],
+            ]);
+        }
+
+        $user->update(['password' => Hash::make($validated['password'])]);
+
+        return response()->json(['message' => 'Password updated successfully.']);
+    }
+
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $user = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
+
+        $resetCode = null;
+        if ($user) {
+            $resetCode = (string) random_int(100000, 999999);
+            DB::table('password_reset_tokens')->updateOrInsert(
+                ['email' => $user->email],
+                ['token' => Hash::make($resetCode), 'created_at' => now()]
+            );
+            logger()->info("HamroDukan password reset code for {$user->email}: {$resetCode}");
+        }
+
+        return response()->json([
+            'message' => 'If an account matches that email, a 6-digit reset code has been generated.',
+            // Returned only in non-production environments to ease testing before SMTP is configured
+            'dev_reset_code' => app()->isProduction() ? null : $resetCode,
+        ]);
+    }
+
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+            'code' => ['required', 'string', 'size:6'],
+            'password' => ['required', 'string', 'min:6', 'max:100', 'confirmed'],
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $record = DB::table('password_reset_tokens')->where('email', $email)->first();
+
+        if (! $record || ! Hash::check($validated['code'], $record->token) || now()->diffInMinutes($record->created_at) > 30) {
+            throw ValidationException::withMessages([
+                'code' => ['Invalid or expired 6-digit reset code.'],
+            ]);
+        }
+
+        $user = User::query()->whereRaw('LOWER(email) = ?', [$email])->firstOrFail();
+        $user->update(['password' => Hash::make($validated['password'])]);
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
+
+        return response()->json(['message' => 'Password reset successfully. You can now sign in.']);
     }
 
     public function me(Request $request): JsonResponse

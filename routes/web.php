@@ -27,10 +27,12 @@ Route::get('/', function () {
 // Public online store page (WhatsApp pickup/delivery order flow)
 Route::get('/store/{slug}', PublicStoreController::class)->name('store.show');
 
-// Owner Web Portal & Installable PWA (served from public/portal on same origin — zero CORS)
-Route::redirect('/owner', '/portal/owner.html')->name('owner.portal');
-Route::redirect('/app', '/portal/owner.html')->name('app.portal');
-Route::redirect('/portal', '/portal/index.html')->name('portal.home');
+// Unified Real-API Owner Web App (Auth, Launch Your Pasal, Billing, Inventory, Website Templates, Udhaar)
+Route::view('/app', 'owner.app')->name('owner.app');
+Route::view('/login', 'owner.app', ['initialScreen' => 'login'])->name('login');
+Route::view('/register', 'owner.app', ['initialScreen' => 'register'])->name('register');
+Route::redirect('/owner', '/app')->name('owner.portal');
+Route::redirect('/portal', '/app')->name('portal.home');
 
 // Admin Panel Auth
 Route::prefix('admin')->name('admin.')->group(function () {
